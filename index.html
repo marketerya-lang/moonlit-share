@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>달빛 골목 셈 여행 · 카카오톡 보내기</title>
+<title>호롱이 수학 모험 · 카카오톡 보내기</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +25,7 @@ textarea{width:100%;font-size:14px;border-radius:10px;padding:8px}
 </head>
 <body>
 <div class="box">
-  <img id="pic" src="card.jpg" alt="달빛 골목 셈 여행 장면 그림">
+  <img id="pic" src="card.jpg" alt="호롱이 수학 모험 장면 그림">
   <div class="in">
     <h1 id="ttl">카카오톡으로 보내기</h1>
     <p class="sub" id="desc">잠시만요, 카카오톡을 여는 중이에요…</p>
@@ -45,12 +45,12 @@ const h=location.hash||'';
 const LVN={1:'쉬움 · 10까지',2:'보통 · 20까지',3:'튼튼 · 30까지',4:'씩씩 · 40까지',5:'도전 · 50까지',6:'달인 · 100까지'};
 const MODE=['기본 모드','타임어택','초스피드 타임어택'];
 let C;
-if(/^#inv-/i.test(h))C={t:'🌙 달빛 골목 셈 여행에 초대해요!',d:'덧셈·뺄셈 그림책 놀이예요. 무료 · 광고 없음 · 가입 없음\n이 링크로 들어오면 환영 선물을 받아요!',b:'환영 선물 받고 시작하기',img:'card.jpg'};
-else if(/^#thx-/i.test(h))C={t:'💌 고마워!',d:'덕분에 달빛 골목 셈 여행을 시작했어.\n눌러서 초대해 준 친구로 확인해 줘!',b:'고마워 받기',img:'card.jpg'};
+if(/^#inv-/i.test(h))C={t:'🏮 호롱이 수학 모험에 초대해요!',d:'덧셈·뺄셈 그림책 놀이예요. 무료 · 광고 없음 · 가입 없음\n이 링크로 들어오면 환영 선물을 받아요!',b:'환영 선물 받고 시작하기',img:'card.jpg'};
+else if(/^#thx-/i.test(h))C={t:'💌 고마워!',d:'덕분에 호롱이 수학 모험을 시작했어.\n눌러서 초대해 준 친구로 확인해 줘!',b:'고마워 받기',img:'card.jpg'};
 else if(/^#rk-/i.test(h)){const m=/^#rk-[A-Z0-9]{6}-([1-6])([0-2])-(\d+)-(\d+)/i.exec(h);
   C=m?{t:`🏆 내 기록 ${(+m[3]).toLocaleString()}점!`,d:`${LVN[m[1]]} · ${MODE[m[2]]} · 평균 ${(+m[4]/10)}초\n링크를 누르면 친구 랭킹에 들어가요. 이겨 봐!`,b:'기록 받고 도전하기',img:+m[1]>1?'card-jungle.jpg':'card.jpg'}:null}
 const $=id=>document.getElementById(id);
-if(!C){$('ttl').textContent='달빛 골목 셈 여행';$('desc').textContent='보낼 내용이 없어요. 게임에서 [카카오톡으로 보내기]를 눌러 주세요.';$('send').hidden=true}
+if(!C){$('ttl').textContent='호롱이 수학 모험';$('desc').textContent='보낼 내용이 없어요. 게임에서 [카카오톡으로 보내기]를 눌러 주세요.';$('send').hidden=true}
 else{
   $('ttl').textContent=C.t;$('desc').textContent=C.d.replace('\n',' ');$('pic').src=C.img;
   const go=BASE+'go.html'+h,txt=`${C.t}\n${C.d}\n${go}`;
