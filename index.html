@@ -59,16 +59,19 @@ else{
     const ta=$('alt').querySelector('textarea');ta.value=txt};
   let ready=false;
   try{if(window.Kakao&&KEY!=='KAKAO_JS_KEY'){if(!Kakao.isInitialized())Kakao.init(KEY);ready=true}}catch(e){}
-  const send=()=>{
+  const send=auto=>{
     if(!ready){fallback('카카오톡 연결을 준비하지 못했어요.');return}
     try{Kakao.Share.sendDefault({objectType:'feed',
       content:{title:C.t,description:C.d,imageUrl:BASE+C.img,imageWidth:800,imageHeight:457,link:{mobileWebUrl:go,webUrl:go}},
       buttons:[{title:C.b,link:{mobileWebUrl:go,webUrl:go}}]});
       $('msg').textContent='카카오톡에서 보낼 친구를 골라 주세요!'}
-    catch(e){fallback('카카오톡을 열지 못했어요.')}
+    catch(e){if(auto)$('msg').textContent='👆 노란 [카카오톡으로 보내기] 버튼을 눌러 주세요!';else fallback('카카오톡을 열지 못했어요.')}
   };
-  $('send').onclick=send;
-  if(ready)setTimeout(send,300);else fallback('카카오톡 연결을 준비하지 못했어요.');
+  $('send').onclick=()=>send(false);
+  // 휴대폰은 바로 카카오톡을 열고, PC는 버튼을 눌러야 공유 창이 떠요(브라우저가 자동 창을 막아서).
+  if(!ready)fallback('카카오톡 연결을 준비하지 못했어요.');
+  else if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))setTimeout(()=>send(true),300);
+  else $('msg').textContent='👆 노란 [카카오톡으로 보내기] 버튼을 눌러 주세요!';
 }
 }
 </script>
